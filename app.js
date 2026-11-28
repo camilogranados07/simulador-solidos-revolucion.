@@ -144,7 +144,7 @@ models.forEach((m,i)=>{let b=document.createElement('button');b.textContent=m.na
 const constructions = [
   { id: 'pnjudxkw', file: 'Discos-Boquilla.ggb' },
   { id: 'rnxzthcu', file: 'Arandelas-Camisa.ggb' },
-  { view: 'geogebra-cascarones.html', file: 'Cascarones-Deposito.ggb' }
+  { id: 'mehghqrd', file: 'Cascarones-Deposito.ggb' }
 ];
 
 function chooseGeo(index) {

@@ -32,7 +32,7 @@ La regla del punto medio divide el intervalo en N partes iguales, evalúa el int
 
 - [Discos](https://www.geogebra.org/3d/pnjudxkw) · [Archivo editable](Discos-Boquilla.ggb)
 - [Arandelas](https://www.geogebra.org/3d/rnxzthcu) · [Archivo editable](Arandelas-Camisa.ggb)
-- [Cascarones](geogebra-cascarones.html) · [Archivo editable](Cascarones-Deposito.ggb)
+- [Cascarones](https://www.geogebra.org/3d/mehghqrd) · [Archivo editable](Cascarones-Deposito.ggb)
 
 [Informe en PDF](Informe_Calculo_Integral.pdf)
 
