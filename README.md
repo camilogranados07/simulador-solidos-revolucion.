@@ -22,6 +22,8 @@ Proyecto integrador de Cálculo Integral de las Unidades Tecnológicas de Santan
 
 La aplicación funciona con HTML, CSS, JavaScript y Canvas. Con **N** secciones de igual ancho, suma el integrando de volumen evaluado en el punto medio de cada sección y multiplicado por su ancho. El sitio está publicado desde la raíz de la rama `main`.
 
+Archivos editables de GeoGebra para abrir localmente: [Discos](Discos-Boquilla.ggb), [Arandelas](Arandelas-Camisa.ggb) y [Cascarones](Cascarones-Tolva.ggb).
+
 ## Informe y evidencias
 
 - [Informe en PDF](Informe_Calculo_Integral.pdf) y [archivo editable en Word](Informe_Calculo_Integral.docx).
