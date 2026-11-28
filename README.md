@@ -1,29 +1,39 @@
-# Simulador de sólidos de revolución
+# Simulador de sólidos de revolución — UTS
 
-Proyecto integrador de Cálculo Integral de las Unidades Tecnológicas de Santander. El simulador modela tres situaciones de ingeniería mediante discos, arandelas y cascarones cilíndricos. Permite observar cómo se forma cada sólido y comparar su volumen analítico con una aproximación numérica.
+Proyecto integrador de Cálculo Integral.
 
-[Abrir el simulador en GitHub Pages](https://camilogranados07.github.io/simulador-solidos-revolucion./)
+[Abrir el simulador](https://camilogranados07.github.io/simulador-solidos-revolucion./)
 
-## Cómo usar el simulador
+## Uso
 
-1. Abre el sitio publicado o abre `index.html` en un navegador.
-2. Elige discos, arandelas o cascarones. La aplicación muestra la región 2D, las secciones tridimensionales y el procedimiento analítico.
-3. Arrastra el modelo 3D o usa las flechas del teclado para girarlo. Ajusta **Formación del sólido** o pulsa **Animar formación** para ver el avance.
-4. Cambia **Número de secciones** para recalcular la aproximación con la regla compuesta del punto medio. El error relativo usa el valor analítico del sólido completo como referencia.
-5. Selecciona la construcción de GeoGebra correspondiente al ejercicio. La vista incrustada y los enlaces externos requieren conexión a Internet.
+1. Selecciona el método.
+2. Arrastra la figura 3D para girarla.
+3. Cambia el número de secciones para comparar el volumen exacto y el numérico.
+4. Usa la animación para observar la formación del sólido.
+5. Abre o descarga la construcción de GeoGebra.
 
-## Modelos y resultados
+## Resultados
 
-| Método y caso | Región y eje de giro | Volumen exacto | Volumen aproximado | GeoGebra |
-| --- | --- | --- | --- | --- |
-| Discos · Capacidad de una boquilla en una línea de producción (Industrial) | Radio r(x) = 2 + x/8, 0 ≤ x ≤ 8, eje X | 152π/3 cm³ | 159,174 cm³ | [Construcción](https://www.geogebra.org/3d/pnjudxkw) |
-| Arandelas · Camisa de combustión (Electromecánica) | R(x) = 4 y r(x) = 2 + x/10, 0 ≤ x ≤ 10, eje X | 290π/3 cm³ | 303,687 cm³ | [Construcción](https://www.geogebra.org/3d/rnxzthcu) |
-| Cascarones · Depósito industrial de perfil parabólico (Industrial) | Altura h(x) = x(4 − x), 0 ≤ x ≤ 4, eje Y | 128π/3 cm³ | 134,041 cm³ | [Construcción](https://camilogranados07.github.io/simulador-solidos-revolucion./geogebra-cascarones.html) |
+| Método | Función y eje | Volumen exacto | Volumen (cm³) |
+|---|---|---|---|
+| Discos — Boquilla (Industrial) | r(x) = 2 + x/8, [0,8], X | 152π/3 | 159,174 |
+| Arandelas — Camisa (Electromecánica) | R(x) = 4, r(x) = 2 + x/10, [0,10], X | 290π/3 | 303,687 |
+| Cascarones — Depósito parabólico (Industrial) | h(x) = x(4 − x), [0,4], Y | 128π/3 | 134,041 |
 
-La aplicación funciona con HTML, CSS, JavaScript y Canvas. Con **N** secciones de igual ancho, suma el integrando de volumen evaluado en el punto medio de cada sección y multiplicado por su ancho. El sitio está publicado desde la raíz de la rama `main`.
+## Código
 
-Archivos editables de GeoGebra: [Discos](Discos-Boquilla.ggb), [Arandelas](Arandelas-Camisa.ggb) y [Cascarones](Cascarones-Deposito.ggb).
+- index.html: estructura de la página.
+- style.css: diseño.
+- app.js: cálculo de volúmenes, error y gráficas Canvas.
 
-## Informe
+La regla del punto medio divide el intervalo en N partes iguales, evalúa el integrando en el centro de cada parte y suma los resultados multiplicados por el ancho. La animación muestra las secciones; los valores numéricos corresponden al sólido completo.
 
-[Informe en PDF con las soluciones, las evidencias y los datos de acceso](Informe_Calculo_Integral.pdf).
+## GeoGebra
+
+- [Discos](https://www.geogebra.org/3d/pnjudxkw) · [Archivo editable](Discos-Boquilla.ggb)
+- [Arandelas](https://www.geogebra.org/3d/rnxzthcu) · [Archivo editable](Arandelas-Camisa.ggb)
+- [Cascarones](geogebra-cascarones.html) · [Archivo editable](Cascarones-Deposito.ggb)
+
+[Informe en PDF](Informe_Calculo_Integral.pdf)
+
+Para ejecutar localmente, abre index.html. GeoGebra necesita conexión a internet.
