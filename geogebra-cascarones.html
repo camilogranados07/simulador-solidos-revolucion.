@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" translate="no">
 <head>
   <meta charset="utf-8">
+  <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Depósito parabólico en GeoGebra</title>
   <style>
@@ -12,7 +13,8 @@
 </head>
 <body>
   <div id="construction" aria-label="Construcción interactiva del depósito parabólico"></div>
-  <p><a href="Cascarones-Deposito.ggb" download>Descargar construcción editable</a></p>
+  <p><a href="https://www.geogebra.org/3d" target="_blank" rel="noopener">Abrir calculadora 3D de GeoGebra</a> · <a href="Cascarones-Deposito.ggb" download>Descargar construcción editable (.ggb)</a></p>
+  <p>Si la construcción no carga, descarga el archivo y ábrelo desde el menú de GeoGebra 3D.</p>
   <p>Proyecto de Juan Camilo Granados Quintero, Luis Maldonado, David Bohorquez y Yesid Camacho.</p>
   <script>
     const container = document.getElementById('construction');
@@ -26,7 +28,7 @@
         showAlgebraInput: true,
         showToolBar: false
       };
-      new GGBApplet(parameters, true).inject(container);
+      new GGBApplet(parameters, true).inject("construction");
     } else {
       container.textContent = 'No se pudo cargar GeoGebra. Abre el archivo editable en la calculadora 3D.';
     }
