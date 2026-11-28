@@ -26,7 +26,7 @@ Proyecto integrador de Cálculo Integral.
 - style.css: diseño.
 - app.js: cálculo de volúmenes, error y gráficas Canvas.
 
-La regla del punto medio divide el intervalo en N partes iguales, evalúa el integrando en el centro de cada parte y suma los resultados multiplicados por el ancho. La animación muestra las secciones; los valores numéricos corresponden al sólido completo.
+La regla del punto medio divide el intervalo en N partes iguales, evalúa el integrando en el centro de cada parte y suma los resultados multiplicados por el ancho. La animación muestra las secciones; los valores numéricos corresponden al sólido completo. Se pueden usar hasta 1000 secciones numéricas; las gráficas muestran como máximo 100 para mantener la fluidez.
 
 ## GeoGebra
 

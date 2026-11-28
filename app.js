@@ -16,7 +16,7 @@ const models=[{name:'Discos',title:'Boquilla de ventilación',context:'Ingenier�
     'Por arandelas se deben despejar dos radios, R(y) = 2 + √(4 − y) y r(y) = 2 − √(4 − y), para 0 ≤ y ≤ 4. Los cascarones permiten integrar directamente un polinomio.'
   ]
 }];
-const $=id=>document.getElementById(id);let selected=0,geo=0,yaw=.65,pitch=.4,timer;const fmt=n=>n.toLocaleString('es-CO',{minimumFractionDigits:3,maximumFractionDigits:6});
+const $=id=>document.getElementById(id);let selected=0,geo=0,yaw=.65,pitch=.65,timer;const fmt=n=>n.toLocaleString('es-CO',{minimumFractionDigits:3,maximumFractionDigits:6});
 // Integración numérica por puntos medios.
 function midpoint(model, sections) {
   const width = model.b / sections;
@@ -30,7 +30,9 @@ function midpoint(model, sections) {
 
 // Seleccionar el ejercicio.
 function choose(i) {
+  clearInterval(timer);
   selected = i;
+  $('progress').value = 100;
   document.querySelectorAll('#tabs button').forEach((button, j) => {
     button.classList.toggle('active', j === i);
     button.setAttribute('aria-pressed', j === i);
@@ -61,14 +63,15 @@ function update() {
   $('analytic').textContent = fmt(analytic) + ' cm³';
   $('numeric').textContent = fmt(numeric) + ' cm³';
   $('error').textContent = fmt(Math.abs(numeric - analytic) / analytic * 100) + ' %';
-  draw2(m, n, p / 100);
-  draw3(m, n, p / 100);
+  const visibleSections = Math.min(n, 100);
+  draw2(m, visibleSections, p / 100);
+  draw3(m, visibleSections, p / 100);
 }
 
 // Región generadora.
 function draw2(m,n,p){const c=$('profile'),g=c.getContext('2d'),w=c.width,h=c.height,top=30,left=55,bottom=h-45,right=w-30,max=Math.max(...Array.from({length:101},(_,i)=>m.f(m.b*i/100)))*1.12,X=x=>left+x/m.b*(right-left),Y=y=>bottom-y/max*(bottom-top);g.clearRect(0,0,w,h);g.font='14px system-ui';g.strokeStyle='#dbe5ea';g.fillStyle='#526a7d';for(let i=0;i<=5;i++){let x=m.b*i/5,y=max*i/5;g.beginPath();g.moveTo(X(x),top);g.lineTo(X(x),bottom);g.moveTo(left,Y(y));g.lineTo(right,Y(y));g.stroke();g.fillText(x.toFixed(1),X(x)-10,bottom+20);g.fillText(y.toFixed(1),8,Y(y)+4)}g.fillStyle='#b8dce8';g.beginPath();g.moveTo(X(0),Y(m.g(0)));for(let i=0;i<=100;i++){let x=m.b*i/100;g.lineTo(X(x),Y(m.f(x)))}for(let i=100;i>=0;i--){let x=m.b*i/100;g.lineTo(X(x),Y(m.g(x)))}g.closePath();g.fill();g.strokeStyle='#14647d';g.lineWidth=2;g.stroke();g.lineWidth=1;g.fillStyle='#227e9c55';for(let i=0;i<Math.ceil(n*p);i++){let x=i*m.b/n,mid=x+m.b/(2*n);g.fillRect(X(x),Y(m.f(mid)),(right-left)/n,Y(m.g(mid))-Y(m.f(mid)));g.strokeRect(X(x),Y(m.f(mid)),(right-left)/n,Y(m.g(mid))-Y(m.f(mid)))}g.fillStyle='#173047';g.fillText('x (cm)',right-40,h-8);g.fillText('y (cm)',8,18);}
 // Proyección de las secciones en 3D.
-function draw3(m,n,p){let c=$('solid'),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);const scale=23,vertical=selected===2;function proj(a,b,z){let u=a*Math.cos(yaw)-b*Math.sin(yaw),v=a*Math.sin(yaw)+b*Math.cos(yaw);return [c.width/2+u*scale,c.height/2+(v*Math.sin(pitch)-z*Math.cos(pitch))*scale,v*Math.cos(pitch)+z*Math.sin(pitch)]}function point(x,r,t){return vertical?proj(r*Math.cos(t),r*Math.sin(t),x-2):proj(x-m.b/2,r*Math.cos(t),r*Math.sin(t))}let faces=[],seg=32,dx=m.b/n;function face(pts,col){faces.push({pts,col,d:pts.reduce((s,q)=>s+q[2],0)/pts.length})}for(let i=0;i<Math.ceil(n*p);i++){let x=(i+.5)*dx;for(let j=0;j<seg;j++){let a=j*2*Math.PI/seg,b=(j+1)*2*Math.PI/seg;if(vertical){let r=x,h=m.f(x);face([point(0,r-dx/2,a),point(h,r-dx/2,a),point(h,r-dx/2,b),point(0,r-dx/2,b)],'#2a83a445');face([point(h,r-dx/2,a),point(h,r+dx/2,a),point(h,r+dx/2,b),point(h,r-dx/2,b)],'#2589acb0')}else{let R=m.f(x),r=m.g(x);face([point(x,R,a),point(x,R,b),point(x,r,b),point(x,r,a)],'#2786a965');face([point(x-dx/2,R,a),point(x+dx/2,R,a),point(x+dx/2,R,b),point(x-dx/2,R,b)],'#2589acb0');if(r>0)face([point(x-dx/2,r,a),point(x+dx/2,r,a),point(x+dx/2,r,b),point(x-dx/2,r,b)],'#c68d5180')}}}faces.sort((a,b)=>a.d-b.d);for(let f of faces){g.beginPath();f.pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=f.col;g.fill();g.strokeStyle='#174e6525';g.stroke()}g.fillStyle='#173047';g.font='14px system-ui';g.fillText(vertical?'Capas cilíndricas · eje Y':'Secciones transversales · eje X',12,22);}
+function draw3(m,n,p){let c=$('solid'),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);const scale=23,vertical=selected===2;function proj(a,b,z){let u=a*Math.cos(yaw)-b*Math.sin(yaw),v=a*Math.sin(yaw)+b*Math.cos(yaw);return [c.width/2+u*scale,c.height/2+(v*Math.sin(pitch)-z*Math.cos(pitch))*scale,-v*Math.cos(pitch)+z*Math.sin(pitch)]}function point(x,r,t){return vertical?proj(r*Math.cos(t),r*Math.sin(t),x-2):proj(x-m.b/2,r*Math.cos(t),r*Math.sin(t))}let faces=[],seg=32,dx=m.b/n;function face(pts,col){faces.push({pts,col,d:pts.reduce((s,q)=>s+q[2],0)/pts.length})}for(let i=0;i<Math.ceil(n*p);i++){let x=(i+.5)*dx;for(let j=0;j<seg;j++){let a=j*2*Math.PI/seg,b=(j+1)*2*Math.PI/seg;if(vertical){let r=x,h=m.f(x),lo=r-dx/2,hi=r+dx/2;face([point(0,lo,a),point(h,lo,a),point(h,lo,b),point(0,lo,b)],'#2a83a480');face([point(0,hi,a),point(h,hi,a),point(h,hi,b),point(0,hi,b)],'#2589ac90');face([point(h,lo,a),point(h,hi,a),point(h,hi,b),point(h,lo,b)],'#2589ac');face([point(0,lo,a),point(0,hi,a),point(0,hi,b),point(0,lo,b)],'#2589ac80')}else{let R=m.f(x),r=m.g(x);face([point(x,R,a),point(x,R,b),point(x,r,b),point(x,r,a)],'#2786a965');face([point(x-dx/2,R,a),point(x+dx/2,R,a),point(x+dx/2,R,b),point(x-dx/2,R,b)],'#2589acb0');if(r>0)face([point(x-dx/2,r,a),point(x+dx/2,r,a),point(x+dx/2,r,b),point(x-dx/2,r,b)],'#c68d5180')}}}faces.sort((a,b)=>a.d-b.d);for(let f of faces){g.beginPath();f.pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=f.col;g.fill();g.strokeStyle='#174e6525';g.stroke()}g.fillStyle='#173047';g.font='14px system-ui';g.fillText(vertical?'Capas cilíndricas · eje Y':'Secciones transversales · eje X',12,22);}
 models.forEach((m,i)=>{let b=document.createElement('button');b.textContent=m.name;b.onclick=()=>choose(i);$('tabs').append(b)});
 const constructions = [
   { id: 'pnjudxkw', file: 'Discos-Boquilla.ggb' },
