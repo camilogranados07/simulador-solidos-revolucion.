@@ -1,21 +1,31 @@
-# Simulador de sólidos de revolución — UTS
-Proyecto integrador de Cálculo Integral. Aplicación estática HTML, CSS y JavaScript, sin autenticación ni instalación de dependencias.
+# Simulador de sólidos de revolución
 
-## Uso
-Abrir `index.html` en el navegador. Seleccionar discos, arandelas o cascarones. El deslizador cambia el número de secciones de la aproximación por puntos medios. El segundo deslizador y la animación muestran la formación parcial del sólido; los resultados numéricos siempre corresponden al sólido completo. Arrastrar la vista 3D para rotar. Las imágenes se dibujan mediante Canvas con proyección tridimensional y secciones discretas. Los enlaces originales de GeoGebra se incluyen aparte; confirmar su correspondencia con cada método. La carga incrustada requiere Internet; si falla, usar el enlace directo.
+Proyecto integrador de Cálculo Integral de las Unidades Tecnológicas de Santander. El simulador modela tres situaciones de ingeniería mediante discos, arandelas y cascarones cilíndricos. Permite observar cómo se forma cada sólido y comparar su volumen analítico con una aproximación numérica.
 
-## Matemáticas
-- Discos: π∫₀⁸(2+x/8)² dx = 152π/3 cm³.
-- Arandelas: π∫₀¹⁰[16−(2+x/10)²] dx = 290π/3 cm³.
-- Cascarones: 2π∫₀⁶ x(8−4x/3) dx = 96π cm³.
-La aproximación numérica se calcula de manera independiente mediante la suma de puntos medios: Δx Σ F((i+1/2)Δx), con F igual al integrando completo de cada método. El error relativo se compara con el valor analítico. El modelo de cascarones evita despejar la función original, pero su ventaja frente a discos es limitada.
+[Abrir el simulador en GitHub Pages](https://camilogranados07.github.io/simulador-solidos-revolucion./)
 
-## Publicación en GitHub Pages
-1. Crear un repositorio público nuevo en https://github.com/new llamado `simulador-solidos-revolucion`.
-2. Subir index.html, style.css, app.js y README.md a la raíz del repositorio (Add file > Upload files > Commit changes).
-3. Settings > Pages > Deploy from a branch > main > / (root) > Save.
-4. Abrir la URL que GitHub muestra en Pages y comprobar los tres métodos.
-5. Copiar al informe las URLs reales del repositorio y de Pages. Tomar capturas y grabar el video de 8–10 minutos con los cuatro integrantes.
+## Cómo usar el simulador
 
-## Pendientes del equipo
-Nombres de los cuatro integrantes, confirmar orden y funcionamiento de los tres enlaces GeoGebra, comprobar la aplicación publicada, capturas reales y enlace del video. No se incluyen evidencias inventadas ni archivos GGB que no se han podido recuperar.
+1. Abre el sitio publicado o abre `index.html` en un navegador.
+2. Elige discos, arandelas o cascarones. La aplicación muestra la región 2D, las secciones tridimensionales y el procedimiento analítico.
+3. Arrastra el modelo 3D o usa las flechas del teclado para girarlo. Ajusta **Formación del sólido** o pulsa **Animar formación** para ver el avance.
+4. Cambia **Número de secciones** para recalcular la aproximación con la regla compuesta del punto medio. El error relativo usa el valor analítico del sólido completo como referencia.
+5. Selecciona la construcción de GeoGebra correspondiente al ejercicio. La vista incrustada y los enlaces externos requieren conexión a Internet.
+
+## Modelos y resultados
+
+| Método y caso | Región y eje de giro | Volumen exacto | Volumen aproximado | GeoGebra |
+| --- | --- | --- | --- | --- |
+| Discos · Boquilla de ventilación | Radio r(x) = 2 + x/8, 0 ≤ x ≤ 8, eje X | 152π/3 cm³ | 159,174 cm³ | [Construcción 1](https://www.geogebra.org/3d/pnjudxkw) |
+| Arandelas · Camisa de combustión | R(x) = 4 y r(x) = 2 + x/10, 0 ≤ x ≤ 10, eje X | 290π/3 cm³ | 303,687 cm³ | [Construcción 2](https://www.geogebra.org/3d/rnxzthcu) |
+| Cascarones · Tolva cónica | Altura h(x) = 8 − 4x/3, 0 ≤ x ≤ 6, eje Y | 96π cm³ | 301,593 cm³ | [Construcción 3](https://www.geogebra.org/3d/psh56wkb) |
+
+La aplicación funciona con HTML, CSS, JavaScript y Canvas. Con **N** secciones de igual ancho, suma el integrando de volumen evaluado en el punto medio de cada sección y multiplicado por su ancho. El sitio está publicado desde la raíz de la rama `main`.
+
+## Informe y evidencias
+
+- [Informe en PDF](Informe_Calculo_Integral.pdf) y [archivo editable en Word](Informe_Calculo_Integral.docx).
+- [Anexo de evidencias en PDF](Anexo_Evidencias.pdf) y [nueve capturas individuales](Capturas_Evidencias.zip).
+- [Guion de sustentación para cuatro integrantes](Guion_Sustentacion.pdf).
+
+El grupo, el docente, la ciudad y el enlace de la grabación se completarán en el informe de entrega.
