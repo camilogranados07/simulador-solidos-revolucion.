@@ -36,4 +36,10 @@ La regla del punto medio divide el intervalo en N partes iguales, evalúa el int
 
 [Informe en PDF](Informe_Calculo_Integral.pdf)
 
+## Videos de sustentación
+
+[Carpeta de videos explicativos en Google Drive](https://drive.google.com/drive/folders/1CpMPrDKg2FA6569spwOzOidwvpS-yiIa?usp=drive_link)
+
+Carpeta destinada a reunir las explicaciones del proyecto.
+
 Para ejecutar localmente, abre index.html. GeoGebra necesita conexión a internet.
